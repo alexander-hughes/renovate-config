@@ -92,6 +92,14 @@
       labels: ["type/{{updateType}}", "tier/human"],
     },
     {
+      // security:minimumReleaseAgeNpm (via config:best-practices) gives npm a 3 d floor on every update
+      // type; PyPI had none outside the §4 ladder, so 0.x minors and majors opened on release day
+      // (pipx:check-jsonschema 0.40.0 opened ~5 h after upload). Later rules still raise it.
+      description: "PyPI release-age floor: 3 d on every update type (the npm preset's PyPI twin)",
+      matchDatasources: ["pypi"],
+      minimumReleaseAge: "3 days",
+    },
+    {
       description: "Majors are always a human decision",
       matchUpdateTypes: ["major"],
       automerge: false,
